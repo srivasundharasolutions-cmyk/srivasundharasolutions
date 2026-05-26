@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="svGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF2D8D;stop-opacity:1" />
+      <stop offset="16%" style="stop-color:#FF7A00;stop-opacity:1" />
+      <stop offset="33%" style="stop-color:#FFC400;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#4CCB3B;stop-opacity:1" />
+      <stop offset="66%" style="stop-color:#00C2FF;stop-opacity:1" />
+      <stop offset="83%" style="stop-color:#2962FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8A2BE2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1" />
+    </linearGradient>
+    <clipPath id="roundClip">
+      <rect width="512" height="512" rx="96" ry="96" />
+    </clipPath>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" ry="96" fill="url(#bgGrad)" />
+  <!-- Gradient border ring -->
+  <rect x="6" y="6" width="500" height="500" rx="90" ry="90" fill="none" stroke="url(#svGrad)" stroke-width="8" />
+  <!-- SV text -->
+  <text
+    x="256"
+    y="320"
+    font-family="Arial Black, Impact, sans-serif"
+    font-size="240"
+    font-weight="900"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    fill="url(#svGrad)"
+    letter-spacing="-8"
+  >SV</text>
+</svg>

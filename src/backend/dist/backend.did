@@ -1,0 +1,36 @@
+type PortfolioItem = 
+ record {
+   category: text;
+   clientType: text;
+   description: text;
+   metric: text;
+   result: text;
+   title: text;
+ };
+type ContactFormSubmission = 
+ record {
+   email: text;
+   message: text;
+   name: text;
+   phone: text;
+   "service": text;
+   timestamp: int;
+ };
+type BlogPost = 
+ record {
+   category: text;
+   date: text;
+   excerpt: text;
+   readTime: nat;
+   slug: text;
+   title: text;
+ };
+service : {
+  getBlogPosts: () -> (vec BlogPost) query;
+  getBlogPostsByCategory: (category: text) -> (vec BlogPost) query;
+  getContactSubmissions: () -> (vec ContactFormSubmission) query;
+  getPortfolioItems: () -> (vec PortfolioItem) query;
+  getPortfolioItemsByCategory: (category: text) -> (vec PortfolioItem) query;
+  submitContactForm: (name: text, email: text, phone: text, "service": 
+   text, message: text) -> ();
+}

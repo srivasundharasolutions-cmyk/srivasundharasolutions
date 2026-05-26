@@ -1,0 +1,75 @@
+// Version: 1.0.0
+type BlogPost__543622485 =
+  {
+    category : Text;
+    date : Text;
+    excerpt : Text;
+    readTime : Nat;
+    slug : Text;
+    title : Text
+  };
+type ContactFormSubmission__852522386 =
+  {
+    email : Text;
+    message : Text;
+    name : Text;
+    phone : Text;
+    service : Text;
+    timestamp : Int
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PortfolioItem__950518858 =
+  {
+    category : Text;
+    clientType : Text;
+    description : Text;
+    metric : Text;
+    result : Text;
+    title : Text
+  };
+actor {
+  stable blogPosts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BlogPost__543622485]];
+      var elementIndex : Nat__490723111
+    };
+  stable blogPostsByCategory :
+    {
+      var root : Node__46230540<Text, List__415060402<BlogPost__543622485>>;
+      var size : Nat__490723111
+    };
+  stable contactSubmissions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactFormSubmission__852522386]];
+      var elementIndex : Nat__490723111
+    };
+  stable portfolioByCategory :
+    {
+      var root :
+        Node__46230540<Text, List__415060402<PortfolioItem__950518858>>;
+      var size : Nat__490723111
+    };
+  stable portfolioItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PortfolioItem__950518858]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,294 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap");
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DMSans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Teal Blue #4FC3C7 → primary */
+    --primary: #2962ff;
+    --primary-foreground: #ffffff;
+
+    /* Green #16A34A → accent */
+    --accent: #00c2ff;
+    --accent-foreground: #ffffff;
+
+    /* Light Background #F5F5F5 */
+    --background: #ffffff;
+    --foreground: #0f172a;
+
+    /* White for cards */
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+
+    /* Light teal tint for secondary/muted */
+    --secondary: #f8fafc;
+    --secondary-foreground: #0f172a;
+
+    --muted: #f8fafc;
+    --muted-foreground: #64748b;
+
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #2962ff;
+    --radius: 0.5rem;
+
+    --chart-1: #2962ff;
+    --chart-2: #4ccb3b;
+    --chart-3: #ff7a00;
+    --chart-4: #8a2be2;
+    --chart-5: #00c2ff;
+
+    --sidebar: #f8fafc;
+    --sidebar-foreground: #0f172a;
+    --sidebar-primary: #2962ff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f0f4ff;
+    --sidebar-accent-foreground: #0f172a;
+    --sidebar-border: #e2e8f0;
+    --sidebar-ring: #2962ff;
+
+    --brand-pink: #ff2d8d;
+    --brand-orange: #ff7a00;
+    --brand-yellow: #ffc400;
+    --brand-green: #4ccb3b;
+    --brand-cyan: #00c2ff;
+    --brand-blue: #2962ff;
+    --brand-purple: #8a2be2;
+    --gradient-warm: linear-gradient(
+      135deg,
+      #ff2d8d 0%,
+      #ff7a00 50%,
+      #ffc400 100%
+    );
+    --gradient-cool: linear-gradient(
+      135deg,
+      #4ccb3b 0%,
+      #00c2ff 50%,
+      #2962ff 100%
+    );
+    --gradient-depth: linear-gradient(135deg, #2962ff 0%, #8a2be2 100%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "DMSans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "GeneralSans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  /* RED CTA button — primary calls to action ONLY */
+  .btn-cta {
+    background: var(--gradient-warm);
+    @apply text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+    box-shadow: 0 4px 20px rgba(255, 45, 141, 0.3);
+  }
+  .btn-cta:hover {
+    background-color: #15803d;
+  }
+
+  /* Legacy alias so existing JSX works unchanged */
+  .btn-orange {
+    background: var(--gradient-warm);
+    @apply text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+    box-shadow: 0 4px 20px rgba(255, 45, 141, 0.25);
+  }
+  .btn-orange:hover {
+    transform: translateY(-2px);
+  }
+
+  /* TEAL button for secondary actions */
+  .btn-teal {
+    background: var(--gradient-cool);
+    @apply text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-teal:hover {
+    opacity: 0.9;
+  }
+
+  /* Legacy alias */
+  .btn-blue {
+    background: var(--gradient-depth);
+    @apply text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-blue:hover {
+    opacity: 0.92;
+  }
+
+  /* TEAL outline */
+  .btn-teal-outline {
+    border: 2px solid var(--brand-blue);
+    color: var(--brand-blue);
+    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-teal-outline:hover {
+    background: var(--gradient-cool);
+    @apply text-white border-transparent;
+  }
+
+  .btn-blue-outline {
+    border: 2px solid var(--brand-blue);
+    color: var(--brand-blue);
+    @apply font-semibold px-6 py-3 rounded-lg transition-all duration-200 inline-flex items-center gap-2;
+  }
+  .btn-blue-outline:hover {
+    background: var(--gradient-depth);
+    @apply text-white border-transparent;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold;
+    color: var(--foreground);
+    font-family: "GeneralSans", sans-serif;
+  }
+
+  .section-subheading {
+    @apply text-lg mt-3 max-w-2xl;
+    color: var(--muted-foreground);
+  }
+
+  .service-card {
+    @apply bg-card border border-border rounded-xl p-6 hover:-translate-y-1 transition-all duration-300;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  }
+  .service-card:hover {
+    box-shadow: 0 12px 40px rgba(41, 98, 255, 0.12);
+  }
+
+  .faq-item {
+    @apply border border-border rounded-lg overflow-hidden mb-3;
+  }
+}
+
+.btn-gradient {
+  background: var(--gradient-warm);
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(255, 45, 141, 0.3);
+  transition: all 0.3s ease;
+  @apply font-semibold px-6 py-3 inline-flex items-center gap-2;
+}
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 45, 141, 0.4);
+}
+
+.btn-gradient-cool {
+  background: var(--gradient-cool);
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(41, 98, 255, 0.3);
+  transition: all 0.3s ease;
+  @apply font-semibold px-6 py-3 inline-flex items-center gap-2;
+}
+.btn-gradient-cool:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(41, 98, 255, 0.4);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.gradient-text {
+  background: var(--gradient-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cool {
+  background: var(--gradient-cool);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-depth {
+  background: var(--gradient-depth);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+  background: white;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--gradient-warm);
+  z-index: -1;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, #fafcff 0%, #f0f4ff 100%);
+}
+
+.gradient-warm-bg {
+  background: var(--gradient-warm);
+}
+.gradient-cool-bg {
+  background: var(--gradient-cool);
+}
+.gradient-depth-bg {
+  background: var(--gradient-depth);
+}
+.text-balance {
+  text-wrap: balance;
+}
